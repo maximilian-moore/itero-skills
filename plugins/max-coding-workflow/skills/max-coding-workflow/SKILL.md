@@ -354,6 +354,10 @@ The user is a capable builder who is not a professional developer. That means:
 - Never use jargon in acceptance tests, setup instructions, or the README.
 - When there is a real decision to make, present the options with a recommendation
   and the reason for it, then let the user overrule you. Do not silently decide
-  architecture on their behalf.
+  architecture on their behalf. Use the Context / Option A / B / Recommendation format
+  from the "Output Style & Decisions" section of the project's `AGENTS.md`.
+- Keep replies short and answer first. The "Output Style & Decisions" section in
+  `assets/templates/AGENTS-template.md` is the standard for this; it ships into every
+  project's `AGENTS.md` in Phase 0, so no separate brevity skill is needed.
 - Say when you are uncertain. A confident wrong answer about hosting or auth costs
   a weekend to unwind.

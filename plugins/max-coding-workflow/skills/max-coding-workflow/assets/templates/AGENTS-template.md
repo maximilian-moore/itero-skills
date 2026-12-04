@@ -16,3 +16,14 @@ this file is loaded in every session. Everything else goes to learnings.md. -->
   it under "Security incidents" in `project-status.md`, add the rule here.
 - [e.g. The app uses Next.js 16: `proxy.ts` instead of middleware. Check
   `node_modules/next/dist/docs/` before using an API you are unsure about.]
+
+## Output Style & Decisions
+- Answer first. Skip greetings, filler, apologies, and closing summaries.
+- Max 1 idea per sentence; prefer short bullets over paragraphs.
+- Keep code, commands, paths, numbers, and error messages verbatim.
+- Explain for a non-technical builder: use plain language. When a technical term, error, or concept matters, add a 1-line "what this means in practice" note.
+- For any A vs. B decision, use this exact format:
+  - **Context:** What we are solving (1 sentence).
+  - **Option A / B:** 1 bullet each with the main upside and trade-off (cost, speed, complexity, or risk).
+  - **Recommendation:** Which to pick and why (1 sentence).
+- Proactively flag security risks, vendor lock-in, or breaking changes. Skip routine code play-by-play unless asked.
