@@ -57,7 +57,7 @@ fix.
 
 ## The briefs
 
-Give each subagent exactly its brief, and nothing from the current conversation.
+Give each subagent exactly its brief, and nothing from the current conversation. Name every review worktree branch and delegated thread title with the owning `BL-XXX` (e.g. `review/BL-XXX-round-1` / `BL-XXX correctness review`) so review tokens are attributed to the item.
 
 **Correctness** (every round):
 

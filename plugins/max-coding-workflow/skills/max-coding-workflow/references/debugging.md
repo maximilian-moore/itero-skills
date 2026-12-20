@@ -28,6 +28,13 @@ ask once unless their intent is already clear:
 
 Inside `/implement` or an autonomous run, always diagnose and fix once proven.
 
+## Before branching: assign the bug to a backlog ID
+
+Before writing a fix, check where the bug belongs in `backlog.md`:
+
+- **Tied to an existing feature (`Found in: BL-XXX`):** Log it in `## Known issues` with `Found in: BL-XXX` and use `fix/BL-XXX-BUG-MMM-short-slug` (carrying `BL-XXX` in the branch, commits, PR title, and any review/delegation titles) so its token cost is attributed to that feature.
+- **Multiple bugs reported at once:** Split fixes by owning `BL-XXX` whenever they are independent. If they are tightly coupled or cross-cutting with no single parent feature, create a small backlog item (`BL-XXX`, `requirement-small.md`) first and tag all branches, commits, and delegations with that `BL-XXX`.
+
 ## Step 1 - Reproduce with one exact command
 
 Before forming hypotheses or editing application code, find **one exact command** that

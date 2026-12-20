@@ -161,9 +161,11 @@ unapproved plan. This is the cheapest possible moment to catch a misunderstandin
 an autonomous run that moment came earlier: the user approved the requirement before
 it became `ready`, so the run writes the plan and continues.
 
-**4. Branch.** `git checkout -b feat/BL-XXX-short-slug`. Never work directly on main.
+**4. Branch.** `git checkout -b feat/BL-XXX-short-slug` (or `fix/BL-XXX-BUG-MMM-short-slug` for a bug tied to an existing feature). Never work directly on main.
 Set the item to `implementation` in `backlog.md` and commit that on the branch. That
 status is what lets a future session find work abandoned by a session that died.
+
+**Token attribution rule:** Every branch name, commit subject, PR title, and delegated subagent/review thread title MUST include the owning `BL-XXX` (including chunks like `BL-034 C10`, decision follow-ups like `BL-034 D-0598`, reviews, and acceptance fixes). Never drop `BL-XXX` for a bare chunk code, decision ID, or prose slug. For bugs, see `references/debugging.md` and `references/backlog.md`.
 
 **5. Build.** Write the code and the automated tests together, not tests afterwards.
 Each named test in the requirement (`BL-XXX-T01`) carries its ID in the test title. For

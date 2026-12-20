@@ -116,6 +116,14 @@ The human acceptance test is the piece most people skip, and it is the one that 
 "all tests pass but the feature is useless". Write it before the code, not after,
 because writing it afterwards means writing it to match whatever got built.
 
+## Known issues and bug attribution
+
+Every bug discovered during review, acceptance testing, or use gets a row in `## Known issues` with its `Found in` column pointing to the parent feature (`BL-XXX`) — or `maintenance` if it is cross-cutting with no single parent feature:
+
+- **Bug tied to one feature:** Fix it under the parent feature's `BL-XXX` (`fix/BL-XXX-BUG-MMM-short-slug`, commits/PR/review titles carrying `BL-XXX`). That way the token cost of fixing the bug rolls into the feature that caused it.
+- **Multiple bugs reported together:** If they belong to different features, split into one branch/delegation per owning `BL-XXX`. If they are tightly coupled or cross-cutting (infra, tooling, release polish), open one small backlog item (`BL-XXX` using `requirement-small.md`) before branching and tag all work with that `BL-XXX`.
+- **Acceptance-test fixes:** Always stay under the tested feature's `BL-XXX` (`fix/BL-XXX-acceptance-...`).
+
 ## Adding items mid-flight
 
 During Phase 5, when something out of scope surfaces, add it here with status `idea`
