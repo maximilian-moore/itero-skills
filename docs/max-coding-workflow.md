@@ -36,6 +36,9 @@ blind trust with structured gates:
   moment (*test-mutation probing*) to prove they actually fail when the code breaks.
 - **Independent eyes:** a fresh reviewer with zero conversation history inspects the
   diff so the agent that wrote the code cannot simply grade its own homework.
+- **Legal-risk gate:** review screens the branch diff for six legal surfaces. A miss
+  is one skip line. A hit runs a read-only audit against the jurisdictions named in
+  `architecture.md`. Full audits run at first launch and public release milestones.
 - **Plain-English human check:** nothing is marked finished until *you* test the
   working feature step by step and say it works.
 
@@ -92,7 +95,7 @@ flowchart TD
 
   Debug --> VerifyGate
   Impl --> VerifyGate["scripts/verify.sh green + PR opened"]
-  VerifyGate --> Review["/review: Fresh scoped reviewer(s)\nSmall: 1 round | Autonomous: 2 rounds + Security"]
+  VerifyGate --> Review["/review: Fresh scoped reviewer(s)\nSmall: 1 round | Autonomous: 2 rounds + Security\n+ legal-risk gate on the branch diff"]
   Review --> Checkpoint["/checkpoint: Update status, squash-merge PR,\ndeploy to test env, write check sheet"]
   Checkpoint --> HumanCheck{"User runs Human\nAcceptance Test"}
   HumanCheck -->|Bugs found| Debug
@@ -112,10 +115,10 @@ private repository public.
 | **0** | Repo & Safety | Private git repo, branch protection, `.gitignore` explained in plain English, `.env.example`, `docs/SETUP.md`, initial `scripts/verify.sh` | Repo baseline, `AGENTS.md`, `learnings.md` |
 | **1** | Kickoff Interview | Vision, target users, MVP vs later, plus the 4 expensive-to-undo answers: where it runs, who can access it, where data lives, what it costs | Kickoff notes feeding backlog |
 | **2** | Backlog | Every piece of work captured with an ID (`BL-001`), value, effort, dependencies, and a ranked `Next up` list | `backlog.md` |
-| **3** | Architecture & Tests | Stack, hosting, data model, and test stack chosen with trade-offs you approve; recorded as numbered Architecture Decision Records (ADRs) | `architecture.md`, `scripts/verify.sh`, `docs/run-protocol.md` |
+| **3** | Architecture & Tests | Stack, hosting, data model, test stack, and legal jurisdictions chosen with trade-offs you approve; recorded as numbered Architecture Decision Records (ADRs) | `architecture.md`, `scripts/verify.sh`, `docs/run-protocol.md` |
 | **4** | User Journey & Design | End-to-end user flows, 3 visual design directions rendered as HTML pages you inspect in a browser, optional clickable prototype | `docs/user-journey.md`, `docs/design/style.html`, `prototype/` |
 | **5** | Build Loop | Pick one `ready` item -> `/plan` -> branch -> test-first build -> probe tests -> `verify.sh` -> PR -> `/review` -> `/checkpoint` -> your check -> `/handover` | Requirement, plan, code, tests, PR, check sheet |
-| **6** | Public Readiness | Full git history secret scan (`gitleaks` / `scan-secrets.sh`), leak rotation, personal/work cleanup, stranger-friendly `README.md`, `LICENSE` | Public-ready repo |
+| **6** | Public Readiness | Full git history secret scan (`gitleaks` / `scan-secrets.sh`), leak rotation, personal/work cleanup, stranger-friendly `README.md`, `LICENSE`, full legal-risk check | Public-ready repo |
 
 ---
 
@@ -143,8 +146,8 @@ Not every task needs the same ceremony. Each requirement declares one of two tra
 
 | Track | When to use it | Planning & Question Rounds | Code Review |
 |---|---|---|---|
-| **Small fix** | Text tweak, UI alignment, single bug, ~3 files or fewer | Short requirement template, approved plan, **no question rounds** | **1 round** (Correctness; adds Security if touching rule-3 areas) |
-| **Autonomous run** | New features, multi-file changes, anything you want built unattended | Full requirement template + **fresh-reader question rounds** (up to 4 rounds until zero critical ambiguities remain) | **2 rounds, 3 reviewers**: Round 1 = Correctness + Security in parallel -> fix -> Round 2 = new Correctness reviewer checking the updated diff |
+| **Small fix** | Text tweak, UI alignment, single bug, ~3 files or fewer | Short requirement template, approved plan, **no question rounds** | **1 round** (Correctness; adds Security if touching rule-3 areas) plus the legal-risk gate |
+| **Autonomous run** | New features, multi-file changes, anything you want built unattended | Full requirement template + **fresh-reader question rounds** (up to 4 rounds until zero critical ambiguities remain) | **2 rounds, 3 reviewers**: Round 1 = Correctness + Security in parallel -> fix -> Round 2 = new Correctness reviewer checking the updated diff; legal-risk gate on the branch diff |
 
 During an **autonomous run**, the agent starts in a fresh session with a plain-text run
 prompt pointing at `docs/run-protocol.md` and `docs/requirements/BL-XXX.md`. If a small
@@ -183,6 +186,15 @@ a `High` security finding.
 Findings are triaged in the main session using strict severity rules (`High` and
 `Medium` must be fixed in the PR; `High` fixes require a regression test; security/data
 loss can never be downgraded to `Low`).
+
+The same `/review` also runs the legal-risk gate. It inspects the actual branch or
+pull-request diff, including deletions, renames, and dependency or config changes.
+If none of the six legal surfaces moved, it reports one skip line and does not load
+the legal skill or ask for a jurisdiction. If a surface moved, it runs a read-only
+audit against the jurisdictions recorded in `architecture.md`. A missing skill or
+module blocks the gate. Full audits cover first launches, public release milestones,
+Phase 6, and explicit audit requests. If merging launches the product, the full audit
+happens before the merge.
 
 ### 3. Human Acceptance Test ("Merged is not done")
 Automated tests prove nothing broke; the human check proves something actually works.
@@ -241,7 +253,7 @@ agent follows the matching steps from `SKILL.md` and `references/` automatically
 | `/plan` | Preparing an item | Promotes `idea` -> `draft` -> `ready`, picks small fix vs autonomous run, writes the requirement + tests, runs question rounds if autonomous, writes the implementation plan |
 | `/debug` | When something breaks | Reproduces with one exact command, tests one hypothesis at a time, writes a failing test first, applies minimal fix (stops after 3 strikes) |
 | `/implement` | Building one `ready` item | Branches, writes code + tests together, probes new tests, runs `verify.sh`, opens PR, triggers `/review`, walks through human check, checkpoints |
-| `/review` | Auditing a PR branch | Runs scoped independent Correctness (and Security) subagent reviews, triages findings, fixes High/Medium, logs deferred Lows |
+| `/review` | Auditing a PR branch | Runs scoped independent Correctness (and Security) subagent reviews, the legal-risk gate on the branch diff, triages findings, fixes High/Medium, logs deferred Lows |
 | `/checkpoint` | Closing out a PR | Updates `project-status.md` and `backlog.md`, logs ADRs and `learnings.md`, squash-merges PR, syncs `main`, deploys to test env if present |
 | `/handover` | Ending a session | Ensures status is true and pushed, writes `docs/handover.md`, updates `learnings.md`, prints a short restart prompt for a fresh context |
 
@@ -258,7 +270,7 @@ your-project/
   learnings.md                 Lessons grouped by phase, read before planning/runs
   project-status.md            One-page current state + next step + Gotchas
   backlog.md                   Scannable index (ID, value, effort, status, Known issues)
-  architecture.md              Chosen stack, structure, and numbered ADR log
+  architecture.md              Chosen stack, structure, legal jurisdictions, and numbered ADR log
   .env.example                 Every required env var key, never real values
   docs/
     SETUP.md                   Where to get each secret key per machine

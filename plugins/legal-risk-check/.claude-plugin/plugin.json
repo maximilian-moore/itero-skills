@@ -1,0 +1,8 @@
+{
+  "name": "legal-risk-check",
+  "displayName": "Legal Risk Check",
+  "description": "A jurisdiction-aware engineering pre-flight for websites, apps, and APIs: triggered diff audits and full launch reviews, with pluggable jurisdiction modules.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "keywords": ["legal", "privacy", "gdpr", "review", "compliance", "accessibility", "ai-act"]
+}

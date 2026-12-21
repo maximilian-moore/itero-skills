@@ -7,6 +7,12 @@ depends on the kind of item.
 requirement. This is cheap and it does find real mistakes: forgotten error handling,
 a missed acceptance criterion, debug output left behind.
 
+**The legal-risk gate** also runs on every review, including a standalone `/review`.
+Follow `references/legal-risk-gate.md`. Screen the actual branch or pull-request diff
+for the six triggers before loading `legal-risk-check`. Zero triggers: one skip line,
+no skill, no modules, no jurisdiction question. A hit: read-only scoped audit and a
+recorded disposition. Follow the merge conditions in `references/legal-risk-gate.md`.
+
 **The subagent review** is the one that counts. It runs in a fresh, scoped context.
 
 Why the split matters: the model that wrote the code spent an hour reasoning its way to
@@ -52,6 +58,9 @@ A Medium fix after round 2 has no review after it. That is acceptable, because v
 and the tests run again and the human check follows - except when it touches secrets,
 authentication, user data or payments: then run a short security review of only that
 fix.
+
+Re-run the legal-risk gate on the updated diff after fixes if the first screen fired
+or if the fixes themselves could touch a legal surface.
 
 ---
 

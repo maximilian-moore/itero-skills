@@ -20,10 +20,12 @@ requirement) and after it (the human check).
    `scripts/verify.sh`. All green. Never weaken, skip or delete a test to get there.
 6. Open a pull request. Run the review rounds for an autonomous run in
    `references/review.md` of the max-coding-workflow skill: round 1 correctness and
-   security in parallel, fix, round 2 correctness, fix.
-7. Merge when verify and CI are green. Update `project-status.md` and `backlog.md`
-   (the item stays `implementation`, note "merged, waiting for user check").
-8. Deploy to the test environment, run the end-to-end tests against it, take the
+   security in parallel, fix, round 2 correctness, fix. Also run the legal-risk gate
+   on the branch diff (`references/legal-risk-gate.md`).
+7. Follow the merge ritual in the skill's `references/checkpoint.md`. Complete the
+   final diff gate. If merging publishes or deploys a milestone that requires full
+   mode, complete that audit before merging.
+8. Deploy to the test environment, run the end-to-end tests against it, and take the
    screenshots from the requirement's section 11.
 9. Write `docs/evidence/BL-XXX.md`. Write the run's learnings into `learnings.md`:
    what cost extra tokens or time, what caused a review finding or rework, what the
@@ -59,6 +61,8 @@ Three failed attempts at the same problem: write it under "Stuck" in
 - a real secret or account is needed and no stand-in exists
 - the only way to green weakens, skips or deletes a test
 - a High review finding is still open after the review rounds
+- the legal-risk gate holds the merge or public milestone under the skill's
+  `references/legal-risk-gate.md`
 - a manual step by the user is missing
 - [project-specific reasons]
 

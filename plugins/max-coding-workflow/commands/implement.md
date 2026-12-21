@@ -92,8 +92,9 @@ Without `gh`, give the user the link GitHub prints after the push.
 Reread your own diff against the requirement file first - it is cheap and it catches
 real mistakes. Then run `/review`, which picks the rounds by the item's kind: one
 correctness round for a small fix; for an autonomous run, correctness and security in
-parallel, fix, then a second correctness round on the updated diff, fix. Everything
-unfixed becomes a `BUG-XXX` row in Known issues.
+parallel, fix, then a second correctness round on the updated diff, fix. `/review`
+also runs the legal-risk gate on the branch diff. Everything unfixed becomes a
+`BUG-XXX` row in Known issues.
 
 ## 9. Human acceptance test
 

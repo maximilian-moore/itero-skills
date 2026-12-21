@@ -223,3 +223,9 @@ personal project. Ask the user rather than picking silently.
 
 **7. Final look.** Repo description filled in, topics tagged, no dead links in the
 README, default branch is main.
+
+**8. Full legal-risk check.** Follow `references/legal-risk-gate.md` in full mode
+before the repository or the product is made public. Read jurisdictions from
+`architecture.md`; if they are unknown, ask and record them. Do not assume a market.
+Proceed with publication only after the release conditions in the legal-risk gate
+are met.

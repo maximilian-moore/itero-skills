@@ -57,8 +57,10 @@ discussion; the run needs the files, not the discussion.
 4. Build test-first where the requirement names a test. Commit after each working
    step, and push regularly, so a run that dies leaves its work on GitHub.
 5. Probe up to three new tests (`references/testing.md`), run verify, open the pull
-   request, run the review rounds (`references/review.md`).
-6. Merge, deploy, take the evidence, write the check sheet (below).
+   request, run the review rounds (`references/review.md`), including the legal-risk
+   gate on the branch diff (`references/legal-risk-gate.md`).
+6. Follow the merge and release gates below, deploy to test, gather evidence, and
+   write the check sheet.
 
 ## When something is missing: the blocker protocol
 
@@ -89,6 +91,8 @@ add project-specific ones:
 - a real secret or account is needed and no stand-in exists
 - the only way to green weakens, skips or deletes a test
 - a High review finding is still open after the rounds in `references/review.md`
+- the legal-risk gate holds the merge or public milestone under
+  `references/legal-risk-gate.md`
 - something that needs the user's hands is missing: a manual setup step, a login, a
   payment
 
@@ -104,7 +108,9 @@ Merging and deploying are separate, and neither is the end.
    pull request yourself, following the merge ritual in `references/checkpoint.md`.
    The item stays in `implementation`, with the note "merged, waiting for user check".
 2. **Deploy** to the test environment named in `docs/run-protocol.md`, run the
-   end-to-end tests against it, and take the screenshots from section 11.
+   end-to-end tests against it, and take the screenshots from section 11. Before
+   any separate release action already authorised for the run, apply
+   `references/legal-risk-gate.md`.
 3. **Write the check sheet**, `docs/evidence/BL-XXX.md`, from
    `assets/templates/evidence.md`: what was built and what was left out, any deviation
    from the requirement, the choices taken under the blocker protocol, the screenshots,
@@ -127,8 +133,9 @@ Then the user checks. Their result goes into the check sheet:
 **Only one environment?** If the project has no test environment and merging means
 going live to real users, do the human check before the merge instead: run the app
 locally, or on a preview of the branch if the host offers one, and merge after the user
-passes it. Recommend a test environment in Phase 3; it is what makes merge-then-check
-safe.
+passes it. Apply the full-mode criteria to the candidate before a merge that
+publishes the project or deploys to real users. Recommend a test environment in
+Phase 3 to keep human checks off the live environment.
 
 ## Size
 

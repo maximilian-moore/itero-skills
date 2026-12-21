@@ -62,7 +62,11 @@ AI agent does, so anything that cost more than ten minutes goes into one of the 
 In this order. Merging is not one action, it is a sequence, and the sequence is the gate.
 
 1. Verify command passes
-2. The review rounds for the item's kind done, findings triaged, High and Medium fixed
+2. Complete the review rounds and triage, and fix High and Medium review findings.
+   Refresh the legal disposition for the final
+   branch diff as directed by `references/review.md`. Follow the merge conditions in
+   `references/legal-risk-gate.md`. If merging itself publishes or deploys a public
+   milestone that requires full mode, finish that audit before merging.
 3. Human acceptance test written into the requirement file
 4. `backlog.md` updated: the item keeps `implementation` with the note "merged, waiting
    for user check", any new `BUG-XXX` rows added
@@ -84,6 +88,8 @@ acceptance test and it passed.
 1. Deploy main to the test environment, if the project has one (`docs/run-protocol.md`
    names it). After an autonomous run, run the end-to-end tests against it and write
    the check sheet, `docs/evidence/BL-XXX.md`; see `references/autonomous-run.md`.
+   Before any separate release action, apply the full-mode criteria and release
+   conditions in `references/legal-risk-gate.md` to the candidate being released.
 2. Ask the user to run the human acceptance test, and say what is in and what is out.
 3. **Passed:** move the item to `implemented` in `backlog.md`, record the result in the
    check sheet if there is one, move confirmed choices out of `docs/blockers.md`,

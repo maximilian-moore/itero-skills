@@ -1,0 +1,5 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "legal-risk-check",
+  "description": "A jurisdiction-aware engineering pre-flight for websites, apps, and APIs: triggered diff audits and full launch reviews, with pluggable jurisdiction modules."
+}
