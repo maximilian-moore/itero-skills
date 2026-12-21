@@ -13,8 +13,9 @@ Built by [Max Moore](https://itero-digital.com).
 
 | Skill | What it does | Status |
 |---|---|---|
-| [`max-coding-workflow`](#maxs-ai-coding-framework) | A repo-first process for building software with an AI coding agent | v1.11.0 |
+| [`max-coding-workflow`](#maxs-ai-coding-framework) | A repo-first process for building software with an AI coding agent | v1.12.0 |
 | [`multi-agent-coding`](#multi-agent-coding-framework) | A collaborative, repo-first process for teams and multiple AI coding agents | v1.0.0 |
+| [`legal-risk-check`](#legal-risk-check) | A jurisdiction-aware engineering pre-flight for privacy, consumer, AI, and accessibility risk | v1.0.0 |
 
 More are coming. Each one lives in its own folder and installs independently, so you
 can take one without taking all of them. Looking for multi-project orchestration across repositories? See [Workspace Kits](#workspace-kits).
@@ -56,6 +57,9 @@ login flows is the real one. Context windows die. Files in git don't.
   prompt-injection guardrails on untrusted diffs: one round for a small fix; for an
   autonomous run, correctness and security in parallel, then a second round that checks
   the fixes
+- A legal-risk gate on review: the branch diff is screened for six legal surfaces; a
+  miss is one skip line, a hit runs a read-only audit against the jurisdictions named
+  in `architecture.md`. Full audits run at first launch and public release milestones
 - Autonomous runs: a run prompt any tool can start (in Claude Code via `/goal`), a
   blocker protocol instead of questions, merge and deploy, then a check sheet for your
   human check before anything counts as done
@@ -110,7 +114,7 @@ them on its own at the right moment.
 | `/plan` | Adding a requirement | Writes the requirement, runs question rounds for autonomous runs, writes the plan, moves the item to `ready` |
 | `/debug` | When something breaks | Reproduces with one exact command, isolates root cause, proves it with a failing test, fixes minimally |
 | `/implement` | Building | Takes the top `ready` item through branch, code, test probing, verify, pull request, reviews, merge, your check |
-| `/review` | Before merging | Independent subagent rounds over the diff, by item kind, findings triaged and fixed after each |
+| `/review` | Before merging | Independent subagent rounds over the diff, by item kind, plus the legal-risk gate, findings triaged and fixed after each |
 | `/checkpoint` | After merging | Status update, merge the pull request, sync with GitHub, handoff note |
 | `/handover` | Ending a session | Status true and pushed, writes `docs/handover.md`, prints a short restart prompt for a fresh session |
 
@@ -163,6 +167,38 @@ logs, repeating the same expensive debugging mistakes, and racking up untracked 
 
 ---
 
+### Legal Risk Check
+
+`legal-risk-check`
+
+A read-only engineering pre-flight for websites, apps, and APIs. It is not formal
+legal advice.
+
+The problem it solves: a feature can ship a consent banner, a checkout button, a
+model API, or a privacy page that looks finished and still create a launch
+blocker. A full legal audit on every pull request wastes time. Skipping the
+check when the legal surface actually moved is how those blockers reach
+production.
+
+**What it gives you**
+
+- Two modes: `diff` for one branch or pull request, `full` for a first launch,
+  public release milestone, or whole-product audit on request
+- A six-trigger gate so a change that touches no legal surface stops after one
+  skip line
+- Jurisdiction modules loaded only for the markets the project names, starting
+  with `eu-de`, plus a template for adding another region
+- Findings split into code fixes and owner or counsel actions, with official
+  source links and applicability called out separately from engineering defaults
+
+**Using it.** Install the skill, name the project's jurisdictions, then ask for
+a legal-risk check, a privacy review, or a pre-launch audit. `max-coding-workflow`
+runs the same gate during `/review` and Phase 6. If this skill is missing after a
+trigger fires, the workflow reports the check as blocked and points at the
+canonical skill folder; it does not skip the gate.
+
+---
+
 ## Workspace Kits
 
 File-based orchestration setups that live at your workspace root (`_hq/`) across
@@ -204,6 +240,7 @@ Works out of the box with Claude Code, Codex, OpenCode, Cursor, Antigravity, or 
 /plugin marketplace add maximilian-moore/itero-skills
 /plugin install max-coding-workflow@itero-skills
 /plugin install multi-agent-coding@itero-skills
+/plugin install legal-risk-check@itero-skills
 ```
 
 Updates arrive when a version is bumped. `/plugin marketplace update itero-skills`

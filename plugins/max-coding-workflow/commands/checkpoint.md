@@ -2,7 +2,9 @@
 description: Update project status, merge the pull request, sync with GitHub, write a handoff note
 ---
 
-Read `references/checkpoint.md`.
+Read `references/checkpoint.md` and follow its merge ritual, including the legal-risk
+gate. If merging itself publishes or deploys a public milestone that requires full mode,
+complete that audit before merging.
 
 Work through the merge ritual in order. Do not merge until `project-status.md` is
 updated, the item carries the note "merged, waiting for user check" in `backlog.md`
@@ -12,9 +14,10 @@ Merge through the pull request (`gh pr merge --squash --delete-branch`), never b
 into main locally. Then pull main, so local and GitHub match.
 
 After the merge, deploy to the test environment if there is one, and ask the user to
-run the human acceptance test. Only a passed check moves the item to `implemented`;
-bugs become small fixes and the check repeats. See "After the merge" in
-`references/checkpoint.md`.
+run the human acceptance test. Apply `references/legal-risk-gate.md` before any
+separate release action. Only a passed check moves
+the item to `implemented`; bugs become small fixes and the check repeats. See "After
+the merge" in `references/checkpoint.md`.
 
 Then write the lessons of this item into `learnings.md` (`references/learnings.md`):
 what cost extra tokens or time, what caused a bug or rework, what to do differently.

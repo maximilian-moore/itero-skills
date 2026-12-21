@@ -11,7 +11,7 @@
       "displayName": "Max's AI Coding Framework",
       "source": "./plugins/max-coding-workflow",
       "description": "A repo-first process for building software with an AI coding agent: kickoff interview, backlog, architecture with an ADR log, per-requirement plans, independent code review, and session checkpointing.",
-      "version": "1.11.0",
+      "version": "1.12.0",
       "license": "MIT",
       "category": "workflow",
       "keywords": ["workflow", "code-review", "planning", "backlog", "architecture", "vibe-coding"]
@@ -25,6 +25,16 @@
       "license": "MIT",
       "category": "workflow",
       "keywords": ["workflow", "multi-agent", "orchestration", "collaboration", "code-review", "planning", "backlog", "learnings", "metrics"]
+    },
+    {
+      "name": "legal-risk-check",
+      "displayName": "Legal Risk Check",
+      "source": "./plugins/legal-risk-check",
+      "description": "A jurisdiction-aware engineering pre-flight for websites, apps, and APIs: a six-trigger diff audit, full launch reviews, and pluggable jurisdiction modules.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "category": "workflow",
+      "keywords": ["legal", "privacy", "gdpr", "review", "compliance", "accessibility", "ai-act"]
     }
   ]
 }

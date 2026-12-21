@@ -12,6 +12,8 @@ Last updated: YYYY-MM-DD
 **Tests.** [Levels and tools, e.g. unit and integration with Vitest, end-to-end with
 Playwright for every key flow; how to run them; the seed data and the stand-ins for
 external services]
+**Legal jurisdictions.** [Where the operator is established, and where users live.
+Module codes such as `eu-de`, several codes, or `unknown`. Do not leave this implied.]
 
 ## Project structure
 

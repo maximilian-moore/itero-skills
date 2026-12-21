@@ -57,7 +57,12 @@ Ask directly, and do not treat it as a formality if the answer is yes.
 - Does this touch personal data? Names, emails, photos, messages, location, anything
   that identifies a person.
 - If yes: whose data, stored where, for how long, and can it be deleted on request?
-  Under GDPR this is not optional, and it constrains hosting region and storage design.
+  That constrains hosting region and storage design. Which privacy statute applies
+  depends on where the operator is established and where users live; do not assume
+  GDPR.
+- Where is the operator established, and where will users live? Record the answer
+  for Phase 3 as legal jurisdictions, or as `unknown` if it is not decided. Do not
+  pick EU or Germany as a silent default.
 - Does it touch employer systems, internal data, or proprietary processes? If yes,
   this stays private and separate from personal projects. Flag it now, loudly.
 - Are there credentials to third-party services, and what is the worst thing someone
@@ -91,7 +96,8 @@ build. You are looking for the things that must not be painted into a corner.
 Write nothing to disk until the user confirms your summary is right.
 
 1. **Play it back.** A short summary: the one-sentence description, the users, the
-   four retrofit answers, the non-goals. Ask what you got wrong. Expect corrections.
+   four retrofit answers, the legal jurisdictions or `unknown`, the non-goals. Ask
+   what you got wrong. Expect corrections.
 2. **A raw feature list.** Everything mentioned, unfiltered, unprioritised. This
    becomes the backlog in Phase 2.
 3. **Open questions.** Anything the user could not answer. These go into

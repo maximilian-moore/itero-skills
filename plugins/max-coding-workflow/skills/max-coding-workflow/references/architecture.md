@@ -35,6 +35,16 @@ Propose it here, with the same recommendation, alternatives, reason and tradeoff
 log it as an ADR. Which levels of tests, which tools, and what each covers - for a web
 app usually Playwright for the key flows. Follow `references/testing.md`.
 
+## Legal jurisdictions
+
+Record where the operator is established and where users live in the **Legal
+jurisdictions** field of `architecture.md`. Use module codes the `legal-risk-check`
+skill can load, including project-specific modules. Use several codes if more than
+one market applies, or `unknown` if the user cannot say yet. Do not default to EU or Germany. A later review that
+hits a legal trigger reads this field; if it is still `unknown`, ask then and
+write the answer here. Changing markets is an ADR, the same as any other
+architecture decision.
+
 ## Environments and the run protocol
 
 Decide where a change is checked before real users see it: a test environment that

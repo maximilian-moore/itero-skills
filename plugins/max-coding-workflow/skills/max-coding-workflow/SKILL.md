@@ -39,7 +39,9 @@ than no review because it creates false confidence.
 - The verify command passes (lint + build + tests)
 - The independent review rounds for the item's kind have run, and their findings are
   triaged: one round for a small fix, two rounds plus a security review for an
-  autonomous run (`references/review.md`)
+  autonomous run (`references/review.md`). The legal-risk gate in
+  `references/legal-risk-gate.md` has run on the final branch diff and the
+  merge conditions in `references/checkpoint.md` are met.
 - A human acceptance test is written in plain language
 - `project-status.md` reflects the change
 - The work sits in an open pull request, and it merges through that pull request
@@ -112,10 +114,10 @@ almost all your time in. Phase 6 happens when the user wants to publish.
 | 0 | Repo, .gitignore, secrets, verify command | `references/security.md` | Repo initialised, secrets explained to the user |
 | 1 | Kickoff interview - vision, users, constraints | `references/kickoff.md` | Feature list + the four retrofit answers |
 | 2 | Backlog built with IDs, value, effort, dependencies | `references/backlog.md` | `backlog.md` + ranked Next up list |
-| 3 | Architecture and test stack chosen and justified | `references/architecture.md`, `references/testing.md` | `architecture.md` + first ADR entries, test stack in verify |
+| 3 | Architecture and test stack chosen and justified | `references/architecture.md`, `references/testing.md` | `architecture.md` + first ADR entries, test stack in verify, legal jurisdictions named or marked unknown |
 | 4 | User journey, three design directions, prototype | `references/ux-flow.md` | `docs/user-journey.md` + chosen direction and tokens + optional prototype |
-| 5 | Build loop, one backlog item at a time | `references/planning.md`, `references/requirement-review.md`, `references/autonomous-run.md`, `references/review.md`, `references/checkpoint.md` | Merged PR + updated status + handoff note |
-| 6 | Public readiness | `references/security.md` | History scanned, README, LICENSE |
+| 5 | Build loop, one backlog item at a time | `references/planning.md`, `references/requirement-review.md`, `references/autonomous-run.md`, `references/review.md`, `references/legal-risk-gate.md`, `references/checkpoint.md` | Merged PR + updated status + handoff note |
+| 6 | Public readiness | `references/security.md`, `references/legal-risk-gate.md` | History scanned, README, LICENSE, full legal check |
 
 Do not read all the reference files at once. Read the one for the phase you're in.
 Loading everything wastes context that the actual work needs.
@@ -192,18 +194,21 @@ scoped brief - the diff, the requirement file, `architecture.md`, and the checkl
 and nothing from this conversation. That scoping is the whole point: it removes the
 reasoning that led to the design, so the reviewer judges the result instead of
 re-agreeing with the process. For an autonomous run, a second subagent reviews security
-in parallel. Triage the findings here in the main context, where the design discussion
+in parallel. Run the legal-risk gate on the same branch diff
+(`references/legal-risk-gate.md`): screen first, and load `legal-risk-check` only if a
+trigger fired. Triage the findings here in the main context, where the design discussion
 is still available. Classify each as High, Medium or Low using the definitions in
 `references/review.md`. Fix all High and Medium, each High with a test. Fix Low only
 if the fix is small and stays inside files already in the diff. Run verify, commit,
-push. A small fix stops here.
+push. Small fixes skip round 2 and still complete the legal recheck below.
 
 **10. Review round 2, then fix.** Autonomous runs only, always, even when round 1 found
 little. A new subagent, with the correctness brief and the updated diff, checks that
 the fixes do what they claim. It should find no High. Fix all Medium and the easy
 Lows; a High means fix, test, and a short review of only that fix, and if it is still
 open, stop and ask the user (rule 4). Everything unfixed goes to the Known issues
-section of `backlog.md` with an ID.
+section of `backlog.md` with an ID. For either track, refresh the legal disposition
+after fixes if the initial screen fired or a fix could touch a legal surface.
 
 **11. Write the human acceptance test.** Plain language, numbered steps, no jargon.
 The user must be able to confirm the feature actually works without reading code.
@@ -275,7 +280,8 @@ skipped.
 - plan - requirement, question rounds and implementation plan for one backlog item
 - debug - reproduce a bug with one exact command, isolate root cause, prove with a failing test, fix
 - implement - build one `ready` item end to end, through to merge and the user's check
-- review - the independent review rounds for the item's kind, each followed by fixes
+- review - the independent review rounds for the item's kind, plus the legal-risk
+  gate on the branch diff, each followed by fixes
 - checkpoint - status update, merge the pull request, sync with GitHub
 - handover - end a session: status true and pushed, `docs/handover.md` written, a short
   restart prompt printed for the next session
@@ -317,7 +323,7 @@ repo/
   learnings.md                 lessons per phase, read before planning and runs
   project-status.md            one page, current state + next step
   backlog.md                   index: ID, title, value, effort, status, blocked-by
-  architecture.md              stack, structure, and the ADR log
+  architecture.md              stack, structure, legal jurisdictions, and the ADR log
   .env.example                 every secret key, no values
   docs/
     SETUP.md                   how to get each secret, per machine
