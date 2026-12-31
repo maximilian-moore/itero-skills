@@ -45,6 +45,15 @@ for name in "${SKILLS[@]}"; do
   if [ -d "$PLUGIN_DIR/commands" ]; then
     for f in "$PLUGIN_DIR/commands/"*.md; do
       [ -e "$f" ] || continue
+      cmd_base="$(basename "$f" .md)"
+      # In multi-skill plugins (e.g. max-coding-workflow + sprint-review), only copy
+      # a companion skill's command when that skill is installed, and vice versa.
+      if [ "$name" = "sprint-review" ] && [ "$cmd_base" != "sprint-review" ]; then
+        continue
+      fi
+      if [ "$name" != "sprint-review" ] && [ "$cmd_base" = "sprint-review" ]; then
+        continue
+      fi
       cp "$f" "$BASE/commands/$(basename "$f")"
       COPIED_CMDS=1
     done

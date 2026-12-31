@@ -260,7 +260,9 @@ cd itero-skills
 ```
 
 Then run the script for your tool. With no arguments it installs every skill in this
-repository. Pass a skill name to install just one.
+repository. Pass one or more skill names to install a subset (for example,
+`max-coding-workflow sprint-review` if you want both the core workflow and its optional
+visual sprint review companion).
 
 ```bash
 ./install/install-codex.sh                        # Codex, all projects

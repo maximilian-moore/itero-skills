@@ -30,6 +30,7 @@
       --radius-control: 8px;
       --radius-pill: 999px;
       --shadow: 0 1px 2px rgb(15 37 55 / 0.05), 0 4px 12px rgb(15 37 55 / 0.06);
+      --header-offset: 92px;
     }
 
     * { box-sizing: border-box; }
@@ -336,9 +337,10 @@
       border-radius: var(--radius-card);
       padding: 24px;
       box-shadow: var(--shadow);
-      scroll-margin-top: 84px;
+      scroll-margin-top: var(--header-offset, 92px);
     }
-    .cluster.is-hidden { display: none; }
+    .cluster.is-hidden,
+    .is-hidden { display: none !important; }
     .cluster-head {
       display: flex;
       align-items: flex-start;
@@ -529,29 +531,34 @@
     }
     .gate-card strong { display: block; margin-bottom: 4px; color: var(--brand-primary); }
 
-    /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
+    /* Native modal dialog lightbox */
+    dialog.lightbox {
+      width: 100%;
+      max-width: 1240px;
+      margin: auto;
+      padding: 16px;
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      overflow: visible;
+    }
+    dialog.lightbox::backdrop {
       background: rgba(15, 37, 55, 0.86);
-      display: none;
+    }
+    .lightbox-inner {
+      display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 20px;
+      gap: 10px;
     }
-    .lightbox.is-open { display: flex; }
     .lightbox-bar {
       width: 100%;
-      max-width: 1200px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
       color: #ffffff;
-      margin-bottom: 10px;
     }
     .lightbox-caption { font-size: 0.95rem; font-weight: 500; }
     .lightbox-btns { display: flex; gap: 8px; }
@@ -566,10 +573,11 @@
       cursor: pointer;
       font-family: inherit;
     }
-    .lb-btn:hover { background: rgba(255, 255, 255, 0.25); }
+    .lb-btn:hover,
+    .lb-btn:focus-visible { background: rgba(255, 255, 255, 0.28); outline: 2px solid #ffffff; outline-offset: 2px; }
     .lightbox-img {
       max-width: 100%;
-      max-height: calc(100vh - 110px);
+      max-height: calc(100vh - 120px);
       border-radius: 10px;
       background: #ffffff;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
@@ -808,30 +816,60 @@
     </main>
   </div>
 
-  <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot zoom">
-    <div class="lightbox-bar">
-      <span class="lightbox-caption" id="lbCaption"></span>
-      <div class="lightbox-btns">
-        <button class="lb-btn" id="lbPrev" type="button">← Prev</button>
-        <button class="lb-btn" id="lbNext" type="button">Next →</button>
-        <button class="lb-btn" id="lbClose" type="button">Close ✕</button>
+  <!-- Lightbox (native modal dialog for built-in focus trapping and Escape handling) -->
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot zoom">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span class="lightbox-caption" id="lbCaption"></span>
+        <div class="lightbox-btns">
+          <button class="lb-btn" id="lbPrev" type="button">← Prev</button>
+          <button class="lb-btn" id="lbNext" type="button">Next →</button>
+          <button class="lb-btn" id="lbClose" type="button">Close ✕</button>
+        </div>
       </div>
+      <img class="lightbox-img" id="lbImg" src="" alt="" />
     </div>
-    <img class="lightbox-img" id="lbImg" src="" alt="" />
-  </div>
+  </dialog>
 
   <script>
     (function () {
-      // Role filter (synced across desktop sidebar and mobile filter bar)
+      // Keep scroll-margin-top aligned with the rendered sticky header height
+      const topbar = document.querySelector('.topbar');
+      function syncHeaderOffset() {
+        if (!topbar) return;
+        const height = Math.ceil(topbar.getBoundingClientRect().height) + 12;
+        document.documentElement.style.setProperty('--header-offset', `${height}px`);
+      }
+      syncHeaderOffset();
+      window.addEventListener('resize', syncHeaderOffset);
+      if ('ResizeObserver' in window && topbar) {
+        new ResizeObserver(syncHeaderOffset).observe(topbar);
+      }
+
+      // Role filter (synced across desktop sidebar, mobile filter bar, and TOCs)
       const filterBtns = Array.from(document.querySelectorAll('.filter-btn[data-filter]'));
       const clusters = Array.from(document.querySelectorAll('.cluster[data-roles]'));
+      const sidebarItems = Array.from(document.querySelectorAll('#sidebarNav li'));
+      const mobileTocLinks = Array.from(document.querySelectorAll('.mobile-toc a'));
 
       function applyRoleFilter(role) {
         filterBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.filter === role));
+        const hiddenIds = new Set();
         clusters.forEach((sec) => {
           const roles = (sec.dataset.roles || '').split(',').map((r) => r.trim());
-          sec.classList.toggle('is-hidden', role !== 'all' && !roles.includes(role));
+          const hide = role !== 'all' && !roles.includes(role);
+          sec.classList.toggle('is-hidden', hide);
+          if (hide && sec.id) hiddenIds.add(sec.id);
+        });
+        sidebarItems.forEach((li) => {
+          const href = li.querySelector('a')?.getAttribute('href') || '';
+          const id = href.startsWith('#') ? href.slice(1) : '';
+          li.classList.toggle('is-hidden', Boolean(id && hiddenIds.has(id)));
+        });
+        mobileTocLinks.forEach((a) => {
+          const href = a.getAttribute('href') || '';
+          const id = href.startsWith('#') ? href.slice(1) : '';
+          a.classList.toggle('is-hidden', Boolean(id && hiddenIds.has(id)));
         });
       }
 
@@ -879,20 +917,22 @@
       }
       updateProgress();
 
-      // Lightbox (navigates visible shots when filtered)
+      // Lightbox (native <dialog> with focus transfer & restoration)
       const allShots = Array.from(document.querySelectorAll('.shot'));
       const lb = document.getElementById('lightbox');
       const lbImg = document.getElementById('lbImg');
       const lbCaption = document.getElementById('lbCaption');
+      const lbClose = document.getElementById('lbClose');
       let activeShots = [];
       let currentIndex = 0;
+      let lastTrigger = null;
 
       function getVisibleShots() {
         return allShots.filter((s) => !s.closest('.cluster.is-hidden'));
       }
 
       function renderShot(idx) {
-        if (!activeShots.length) return;
+        if (!activeShots.length || !lb) return;
         currentIndex = (idx + activeShots.length) % activeShots.length;
         const shot = activeShots[currentIndex];
         const img = shot.querySelector('img');
@@ -900,13 +940,17 @@
         lbImg.src = img.src;
         lbImg.alt = img.alt;
         lbCaption.textContent = `${currentIndex + 1} / ${activeShots.length} — ${shot.dataset.caption || img.alt}`;
-        lb.classList.add('is-open');
+        if (!lb.open) {
+          lb.showModal();
+          lbClose?.focus();
+        }
       }
 
       function openFromShot(shot) {
         activeShots = getVisibleShots();
         const idx = activeShots.indexOf(shot);
         if (idx === -1) return;
+        lastTrigger = shot;
         renderShot(idx);
       }
 
@@ -920,13 +964,19 @@
         });
       });
 
-      document.getElementById('lbClose').addEventListener('click', () => lb.classList.remove('is-open'));
-      document.getElementById('lbPrev').addEventListener('click', () => renderShot(currentIndex - 1));
-      document.getElementById('lbNext').addEventListener('click', () => renderShot(currentIndex + 1));
-      lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('is-open'); });
+      lbClose?.addEventListener('click', () => lb?.close());
+      document.getElementById('lbPrev')?.addEventListener('click', () => renderShot(currentIndex - 1));
+      document.getElementById('lbNext')?.addEventListener('click', () => renderShot(currentIndex + 1));
+      lb?.addEventListener('click', (e) => {
+        if (e.target === lb) lb.close();
+      });
+      lb?.addEventListener('close', () => {
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+          lastTrigger.focus();
+        }
+      });
       document.addEventListener('keydown', (e) => {
-        if (!lb.classList.contains('is-open')) return;
-        if (e.key === 'Escape') lb.classList.remove('is-open');
+        if (!lb || !lb.open) return;
         if (e.key === 'ArrowLeft') renderShot(currentIndex - 1);
         if (e.key === 'ArrowRight') renderShot(currentIndex + 1);
       });
