@@ -13,7 +13,7 @@ Built by [Max Moore](https://itero-digital.com).
 
 | Skill | What it does | Status |
 |---|---|---|
-| [`max-coding-workflow`](#maxs-ai-coding-framework) | A repo-first process for building software with an AI coding agent | v1.12.0 |
+| [`max-coding-workflow`](#maxs-ai-coding-framework) | A repo-first process for building software with an AI coding agent | v1.13.0 |
 | [`multi-agent-coding`](#multi-agent-coding-framework) | A collaborative, repo-first process for teams and multiple AI coding agents | v1.0.0 |
 | [`legal-risk-check`](#legal-risk-check) | A jurisdiction-aware engineering pre-flight for privacy, consumer, AI, and accessibility risk | v1.0.0 |
 
@@ -64,6 +64,10 @@ login flows is the real one. Context windows die. Files in git don't.
   blocker protocol instead of questions, merge and deploy, then a check sheet for your
   human check before anything counts as done
 - A checkpoint after every merge, so you can stop mid-project without losing anything
+- An optional interactive visual Sprint Review (`/sprint-review`, bundled `sprint-review`
+  skill) that turns built features into a filterable, screenshot-verified HTML
+  walkthrough (`index.html` + `img/` and an offline `standalone.html`) when you want to
+  review a batch of work without reading PRs
 - A learning loop: every phase, run and session ends by writing what cost tokens or
   caused rework into `learnings.md`, which the next agent reads before it plans
 - Secrets handled properly from day one, and a history scan before you go public
@@ -93,6 +97,7 @@ your-project/
     design/style.html    the chosen design direction
     requirements/        one file per ready backlog item
     plans/               disposable per-feature plans
+    sprint-review/       optional visual HTML walkthrough (index.html + standalone.html)
   prototype/             clickable prototype of the key flows, optional
   scripts/
     verify.sh            the merge gate
@@ -117,6 +122,7 @@ them on its own at the right moment.
 | `/review` | Before merging | Independent subagent rounds over the diff, by item kind, plus the legal-risk gate, findings triaged and fixed after each |
 | `/checkpoint` | After merging | Status update, merge the pull request, sync with GitHub, handoff note |
 | `/handover` | Ending a session | Status true and pushed, writes `docs/handover.md`, prints a short restart prompt for a fresh session |
+| `/sprint-review` | Optional visual review | Generates an interactive HTML feature walkthrough (`index.html` + offline `standalone.html`) with role filters, lightbox, persistent checklist, and Playwright checks |
 
 A typical day is `/start`, then `/implement`, then `/handover`. `/start` also runs
 automatically as a session hook in Claude Code.
