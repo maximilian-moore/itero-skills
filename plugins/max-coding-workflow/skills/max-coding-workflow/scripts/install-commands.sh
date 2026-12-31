@@ -48,7 +48,7 @@ for f in "$CMD_SRC"/*.md; do
   [ -e "$f" ] || continue
   name="$(basename "$f")"
   target="$DEST/$name"
-  if [ -e "$target" ] && [ "$FORCE" -eq 0 ] && [ "$(readlink "$target" || true)" != "$f" ]; then
+  if { [ -e "$target" ] || [ -L "$target" ]; } && [ "$FORCE" -eq 0 ] && [ "$(readlink "$target" || true)" != "$f" ]; then
     skipped+=("${name%.md}")
     continue
   fi

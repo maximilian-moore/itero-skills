@@ -285,6 +285,10 @@ skipped.
 - checkpoint - status update, merge the pull request, sync with GitHub
 - handover - end a session: status true and pushed, `docs/handover.md` written, a short
   restart prompt printed for the next session
+- sprint-review (optional) - generate an interactive visual HTML walkthrough of built
+  features (`docs/sprint-review/index.html` + `standalone.html`) when the user asks for
+  a sprint review or visual demo; handled by the bundled `sprint-review` skill and not
+  mandatory for every PR
 
 A normal session is `/start`, then either `/plan` or `/implement`, then `/handover`. Two
 backlog items in one session is usually one item too many: the second one is built on a
@@ -335,6 +339,7 @@ repo/
     run-protocol.md            the rules every autonomous run follows
     blockers.md                choices taken in runs, waiting for the user
     evidence/BL-XXX.md         check sheet after a run: in, out, screenshots, result
+    sprint-review/             optional interactive HTML walkthrough (index.html + img/ + standalone.html)
     handover.md                end-of-session handover and restart prompt, overwritten
   prototype/                   clickable prototype of the key flows, optional
   scripts/

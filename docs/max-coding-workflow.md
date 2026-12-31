@@ -256,6 +256,7 @@ agent follows the matching steps from `SKILL.md` and `references/` automatically
 | `/review` | Auditing a PR branch | Runs scoped independent Correctness (and Security) subagent reviews, the legal-risk gate on the branch diff, triages findings, fixes High/Medium, logs deferred Lows |
 | `/checkpoint` | Closing out a PR | Updates `project-status.md` and `backlog.md`, logs ADRs and `learnings.md`, squash-merges PR, syncs `main`, deploys to test env if present |
 | `/handover` | Ending a session | Ensures status is true and pushed, writes `docs/handover.md`, updates `learnings.md`, prints a short restart prompt for a fresh context |
+| `/sprint-review` | Optional visual review | Runs the bundled `sprint-review` skill to generate an interactive HTML feature walkthrough (`index.html` + `img/` + offline `standalone.html`) verified at 1440px and 390px |
 
 A normal working session is simply: **`/start`** -> **`/plan`** or **`/implement`** (or **`/debug`**) -> **`/handover`**.
 
@@ -282,6 +283,7 @@ your-project/
     run-protocol.md            Project rules every autonomous run follows
     blockers.md                Choices taken in runs waiting for user confirmation
     evidence/BL-XXX.md         Autonomous run check sheet, test probes & screenshots
+    sprint-review/             Optional interactive HTML walkthrough (index.html + img/ + standalone.html)
     handover.md                Overwritten end-of-session handover + restart prompt
   prototype/                   Optional clickable HTML prototype of key flows
   scripts/
